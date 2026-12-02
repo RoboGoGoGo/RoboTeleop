@@ -4,69 +4,81 @@ A curated guide to teleoperation systems, demonstration interfaces, operator-inp
 
 **21 curated projects and resources.** Last source review: **2 December 2026**.
 
-Start with the collection mode: robot-connected leader/follower control, handheld demonstration, wearable/immersive interaction or simulation. Then choose the robot adapter and recording pipeline. A hand-tracking library, a browser bridge and an integrated collector provide different parts of that pipeline.
+Choose a collection mode, then a robot adapter and recording pipeline: leader/follower control, handheld demonstration, wearable/XR interaction or simulation. Hardware, tracking applications, camera/headset SDKs and datasets retain separate terms.
 
-Open-source code is included across license families. Hardware, camera/headset SDKs, tracking applications, datasets and model weights can have separate conditions. Entries explicitly distinguish complete collection workflows from components.
+**Availability:** **Collection stack** provides a documented demonstration workflow for a particular setup; **Component** supplies part of one. **License unverified** identifies a public resource whose reuse terms remain unresolved.
 
 ## Contents
 
-- [Leader follower and robot collection systems](#leader-follower-and-robot-collection-systems)
+- [Leader/follower and robot collection systems](#leaderfollower-and-robot-collection-systems)
 - [Handheld and wearable demonstration interfaces](#handheld-and-wearable-demonstration-interfaces)
 - [Immersive teleoperation and interaction](#immersive-teleoperation-and-interaction)
-- [Joystick keyboard and browser components](#joystick-keyboard-and-browser-components)
-- [Simulation collection and input devices](#simulation-collection-and-input-devices)
+- [Joystick, keyboard and browser components](#joystick-keyboard-and-browser-components)
+- [Simulation and demonstration collection](#simulation-and-demonstration-collection)
 - [Recording and inspection components](#recording-and-inspection-components)
+- [Related resources with unverified licensing](#related-resources-with-unverified-licensing)
+- [What a useful collection run should preserve](#what-a-useful-collection-run-should-preserve)
+- [Related directories](#related-directories)
+- [Contributing and review](#contributing-and-review)
+- [License](#license)
 
-## Leader follower and robot collection systems
+## Leader/follower and robot collection systems
 
-| Project and official guide | What it provides | Availability and conditions |
+| Project | What it provides | Available artifacts and terms |
 |---|---|---|
-| [ALOHA](https://github.com/tonyzhaozh/aloha) · [guide](https://github.com/tonyzhaozh/aloha/blob/main/README.md) | Bimanual leader/follower teleoperation and demonstration collection. | Robot-connected collection stack with an assembly guide. [MIT code](https://github.com/tonyzhaozh/aloha/blob/main/LICENSE); requires the documented robot components and calibration. |
-| [Mobile ALOHA](https://github.com/MarkFzp/mobile-aloha) · [guide](https://github.com/MarkFzp/mobile-aloha/blob/main/README.md) | Mobile bimanual teleoperation and collection implementation. | Coordinates arm and mobile-base inputs in its documented setup. [MIT code](https://github.com/MarkFzp/mobile-aloha/blob/main/LICENSE); physical integration and timing matter. |
-| [GELLO](https://github.com/wuphilipp/gello_software) · [guide](https://github.com/wuphilipp/gello_software/blob/main/README.md) | Leader-arm teleoperation software with robot adapters and logging workflows. | Mechanical repository supplies printable parts and assembly guidance. [MIT software](https://github.com/wuphilipp/gello_software/blob/main/LICENSE); adapt configuration and joint mappings to the target robot. |
-| [LeRobot](https://github.com/huggingface/lerobot) · [guide](https://github.com/huggingface/lerobot/blob/main/README.md) | Robot/teleoperator integrations, calibration, episode recording and dataset tooling. | Supported combinations depend on robot, teleoperator and policy configuration. [Apache-2.0 source with additional notices](https://github.com/huggingface/lerobot/blob/main/LICENSE); dataset/model terms are separate. |
-| [DROID robot platform](https://github.com/droid-dataset/droid) · [guide](https://github.com/droid-dataset/droid/blob/main/README.md) | Documented physical platform and software for teleoperated manipulation data collection. | Use the official hardware/setup guide and collection workflow. A standalone repository license was not located in this review; verify code reuse terms upstream. Robot components remain separately licensed products. |
+| [ALOHA](https://github.com/tonyzhaozh/aloha) | Bimanual leader/follower teleoperation and demonstration collection. | **Collection stack** · [MIT code](https://github.com/tonyzhaozh/aloha/blob/main/LICENSE); requires the documented leader/follower hardware. |
+| [Mobile ALOHA](https://github.com/MarkFzp/mobile-aloha) | Mobile bimanual teleoperation and collection implementation. | **Collection stack** · [MIT code](https://github.com/MarkFzp/mobile-aloha/blob/main/LICENSE); integrates arm and mobile-base inputs. |
+| [GELLO](https://github.com/wuphilipp/gello_software) | Leader-arm teleoperation software with robot adapters and logging workflows. | **Collection stack** · [mechanical parts](https://github.com/wuphilipp/gello_mechanical). [MIT software](https://github.com/wuphilipp/gello_software/blob/main/LICENSE); robot adapters/configuration are required. |
+| [LeRobot](https://github.com/huggingface/lerobot) | Robot/teleoperator integrations, calibration, episode recording and dataset tooling. | **Collection stack** · [Apache-2.0 source with additional notices](https://github.com/huggingface/lerobot/blob/main/LICENSE); supported robot/teleoperator combinations have distinct dependencies. |
 
 ## Handheld and wearable demonstration interfaces
 
-| Project and official guide | What it provides | Availability and conditions |
+| Project | What it provides | Available artifacts and terms |
 |---|---|---|
-| [Universal Manipulation Interface](https://github.com/real-stanford/universal_manipulation_interface) · [guide](https://github.com/real-stanford/universal_manipulation_interface/blob/main/README.md) | Handheld gripper collection with tracking, data processing and robot deployment workflows. | Handheld recordings require the documented calibration/processing pipeline before policy training. [MIT code](https://github.com/real-stanford/universal_manipulation_interface/blob/main/LICENSE); hardware and camera/tracking dependencies are separate. |
-| [DexUMI](https://github.com/real-stanford/DexUMI) · [guide](https://github.com/real-stanford/DexUMI/blob/main/README.md) | Wearable dexterous-hand demonstration interface, retargeting and data-processing tools. | Hardware and deployment guides cover the documented hand configurations. [MIT code](https://github.com/real-stanford/DexUMI/blob/main/LICENSE); phone tracking applications and robot-hand products have separate terms. |
+| [Universal Manipulation Interface](https://github.com/real-stanford/universal_manipulation_interface) | Handheld gripper collection with tracking, data processing and robot deployment workflows. | **Collection stack** · [hardware guide](https://docs.google.com/document/d/1TPYwV9sNVPAi0ZlAupDMkXZ4CA1hsZx7YDMSmcEy6EU/edit). [MIT code](https://github.com/real-stanford/universal_manipulation_interface/blob/main/LICENSE); tracking/processing converts handheld recordings into training data. |
+| [DexUMI](https://github.com/real-stanford/DexUMI) | Wearable dexterous-hand demonstration interface, retargeting and data-processing tools. | **Collection stack** · [hardware](https://dex-umi.github.io/tutorial/hardware.html) · [deployment](https://dex-umi.github.io/tutorial/deployment.html). [MIT code](https://github.com/real-stanford/DexUMI/blob/main/LICENSE); hand/tracking dependencies are separate. |
 
 ## Immersive teleoperation and interaction
 
-| Project and official guide | What it provides | Availability and conditions |
+| Project | What it provides | Available artifacts and terms |
 |---|---|---|
-| [Open-TeleVision](https://github.com/OpenTeleVision/TeleVision) · [guide](https://github.com/OpenTeleVision/TeleVision/blob/main/README.md) | Immersive teleoperation with head/hand tracking and visual feedback. | Includes simulation and physical-system examples. [Apache-2.0 code](https://github.com/OpenTeleVision/TeleVision/blob/main/LICENSE); headset, camera SDK and robot dependencies are separate. |
-| [Unitree XR teleoperation](https://github.com/unitreerobotics/xr_teleoperate) · [guide](https://github.com/unitreerobotics/xr_teleoperate/blob/main/README.md) | XR-driven teleoperation, visual feedback and recording for documented Unitree robot setups. | Use the exact supported robot, SDK and input configuration. [Apache-2.0 code](https://github.com/unitreerobotics/xr_teleoperate/blob/main/LICENSE); public teleop software does not make the robot hardware open. |
-| [Vuer](https://github.com/vuer-ai/vuer) · [guide](https://github.com/vuer-ai/vuer/blob/main/README.md) | Browser/XR interaction and visualization framework for spatial applications. | Infrastructure for building an operator interface; requires robot control, retargeting and recording integration. [MIT code](https://github.com/vuer-ai/vuer/blob/main/LICENSE). |
-| [Dex Retargeting](https://github.com/dexsuite/dex-retargeting) · [guide](https://github.com/dexsuite/dex-retargeting/blob/main/README.md) | Human-hand to robot-hand kinematic retargeting components. | A retargeting library, not an entire teleoperation/collection application. [MIT code](https://github.com/dexsuite/dex-retargeting/blob/main/LICENSE); robot-specific models and limits are required. |
+| [Open-TeleVision](https://github.com/OpenTeleVision/TeleVision) | Immersive teleoperation with head/hand tracking and visual feedback. | **Collection stack** · [Apache-2.0 code](https://github.com/OpenTeleVision/TeleVision/blob/main/LICENSE); headset, camera SDK and robot dependencies are separate. |
+| [Unitree XR teleoperation](https://github.com/unitreerobotics/xr_teleoperate) | XR-driven teleoperation, visual feedback and recording for documented Unitree robot setups. | **Collection stack** · [Apache-2.0 code](https://github.com/unitreerobotics/xr_teleoperate/blob/main/LICENSE); use supported robot/SDK/input combinations; hardware remains separately licensed. |
+| [Vuer](https://github.com/vuer-ai/vuer) | Browser/XR interaction and visualization framework for spatial applications. | **Component** · [MIT code](https://github.com/vuer-ai/vuer/blob/main/LICENSE); add robot control, retargeting and recording. |
+| [Dex Retargeting](https://github.com/dexsuite/dex-retargeting) | Human-hand to robot-hand kinematic retargeting components. | **Component** · [MIT code](https://github.com/dexsuite/dex-retargeting/blob/main/LICENSE); requires robot-hand models and joint limits. |
 
-## Joystick keyboard and browser components
+## Joystick, keyboard and browser components
 
-| Project and official guide | What it provides | Availability and conditions |
+| Project | What it provides | Available artifacts and terms |
 |---|---|---|
-| [teleop_twist_joy](https://github.com/ros2/teleop_twist_joy) · [guide](https://github.com/ros2/teleop_twist_joy/blob/rolling/README.md) | Converts ROS joystick messages into configured robot velocity commands. | ROS 2 command component; configure scaling, enable buttons and downstream base control. [BSD license](https://github.com/ros2/teleop_twist_joy/blob/rolling/LICENSE.txt). |
-| [teleop_twist_keyboard](https://github.com/ros2/teleop_twist_keyboard) · [guide](https://github.com/ros2/teleop_twist_keyboard/blob/rolling/README.md) | Keyboard input for Twist-based ROS robot control. | Match the ROS branch and command message type to the robot. [BSD license](https://github.com/ros2/teleop_twist_keyboard/blob/rolling/LICENSE); supplies commands rather than training episodes. |
-| [rosbridge_suite](https://github.com/RobotWebTools/rosbridge_suite) · [guide](https://github.com/RobotWebTools/rosbridge_suite/blob/master/README.md) | Bridge between ROS and external applications, including browser interfaces. | Transport/server components; an operator UI and robot-control logic must be supplied. [BSD-3-Clause code](https://github.com/RobotWebTools/rosbridge_suite/blob/master/LICENSE). |
-| [roslibjs](https://github.com/RobotWebTools/roslibjs) · [guide](https://github.com/RobotWebTools/roslibjs/blob/master/README.md) | JavaScript ROS client library for web-based interaction. | Useful with a compatible ROS bridge; not a complete teleop application by itself. [BSD license](https://github.com/RobotWebTools/roslibjs/blob/master/LICENSE). |
+| [teleop_twist_joy](https://github.com/ros2/teleop_twist_joy) | Converts ROS joystick messages into configured robot velocity commands. | **Component** · [BSD license](https://github.com/ros2/teleop_twist_joy/blob/rolling/LICENSE.txt); converts joystick messages to velocity commands. |
+| [teleop_twist_keyboard](https://github.com/ros2/teleop_twist_keyboard) | Keyboard input for Twist-based ROS robot control. | **Component** · [BSD license](https://github.com/ros2/teleop_twist_keyboard/blob/rolling/LICENSE); match the ROS branch and command type. |
+| [rosbridge_suite](https://github.com/RobotWebTools/rosbridge_suite) | Bridge between ROS and external applications, including browser interfaces. | **Component** · [BSD-3-Clause code](https://github.com/RobotWebTools/rosbridge_suite/blob/master/LICENSE); add an operator UI and robot-control logic. |
+| [roslibjs](https://github.com/RobotWebTools/roslibjs) | JavaScript ROS client library for web-based interaction. | **Component** · [BSD license](https://github.com/RobotWebTools/roslibjs/blob/master/LICENSE); requires a compatible ROS bridge. |
 
-## Simulation collection and input devices
+## Simulation and demonstration collection
 
-| Project and official guide | What it provides | Availability and conditions |
+| Project | What it provides | Available artifacts and terms |
 |---|---|---|
-| [robosuite](https://github.com/ARISE-Initiative/robosuite) · [guide](https://github.com/ARISE-Initiative/robosuite/blob/master/README.md) | Native manipulation environments with human-input and demonstration-collection tools. | Match input device, robot and control mode; collected actions depend on that configuration. [MIT code](https://github.com/ARISE-Initiative/robosuite/blob/master/LICENSE). |
-| [ManiSkill](https://github.com/haosulab/ManiSkill) · [guide](https://github.com/haosulab/ManiSkill/blob/main/README.md) | Simulation task tooling with teleoperation and demonstration collection routes. | Follow the supported device/task workflow and export schema. [Apache-2.0 code](https://github.com/haosulab/ManiSkill/blob/main/LICENSE); assets have separate terms, including noncommercial licenses. |
-| [Isaac Lab](https://github.com/isaac-sim/IsaacLab) · [guide](https://github.com/isaac-sim/IsaacLab/blob/main/README.md) | Simulation learning framework with teleoperation devices and demonstration workflows. | Verify task, device and backend support for the chosen release. [BSD-3-Clause core](https://github.com/isaac-sim/IsaacLab/blob/main/LICENSE); simulator, extension and asset terms vary. |
+| [robosuite](https://github.com/ARISE-Initiative/robosuite) | Native manipulation environments with human-input and demonstration-collection tools. | **Collection stack** · [MIT code](https://github.com/ARISE-Initiative/robosuite/blob/master/LICENSE); actions depend on robot, device and control mode. |
+| [ManiSkill](https://github.com/haosulab/ManiSkill) | Simulation task tooling with teleoperation and demonstration collection routes. | **Collection stack** · [Apache-2.0 code](https://github.com/haosulab/ManiSkill/blob/main/LICENSE); task assets include separate noncommercial terms. |
+| [Isaac Lab](https://github.com/isaac-sim/IsaacLab) | Simulation learning framework with teleoperation devices and demonstration workflows. | **Collection stack** · [BSD-3-Clause core](https://github.com/isaac-sim/IsaacLab/blob/main/LICENSE); device/backend support and simulator/asset terms vary. |
 
 ## Recording and inspection components
 
-| Project and official guide | What it provides | Availability and conditions |
+| Project | What it provides | Available artifacts and terms |
 |---|---|---|
-| [rosbag2](https://github.com/ros2/rosbag2) · [guide](https://github.com/ros2/rosbag2/blob/rolling/README.md) | Timestamped ROS 2 message recording and replay. | Raw message logs require synchronization, schema interpretation and episode conversion for learning. [Apache-2.0 code](https://github.com/ros2/rosbag2/blob/rolling/LICENSE). |
-| [MCAP](https://github.com/foxglove/mcap) · [guide](https://github.com/foxglove/mcap/blob/main/README.md) | Log format and libraries for timestamped multimodal messages. | A recording container, not an automatic action/observation training schema. [MIT code](https://github.com/foxglove/mcap/blob/main/LICENSE). |
-| [Rerun](https://github.com/rerun-io/rerun) · [guide](https://github.com/rerun-io/rerun/blob/main/README.md) | Multimodal logging and visual inspection of live/recorded robot data. | Useful for collection review and alignment diagnosis; training schema conversion is application-specific. [MIT](https://github.com/rerun-io/rerun/blob/main/LICENSE-MIT) or [Apache-2.0](https://github.com/rerun-io/rerun/blob/main/LICENSE-APACHE). |
+| [rosbag2](https://github.com/ros2/rosbag2) | Timestamped ROS 2 message recording and replay. | **Component** · [Apache-2.0 code](https://github.com/ros2/rosbag2/blob/rolling/LICENSE); raw logs need alignment and episode conversion for learning. |
+| [MCAP](https://github.com/foxglove/mcap) | Log format and libraries for timestamped multimodal messages. | **Component** · [MIT code](https://github.com/foxglove/mcap/blob/main/LICENSE); timestamped log container rather than a training schema. |
+| [Rerun](https://github.com/rerun-io/rerun) | Multimodal logging and visual inspection of live/recorded robot data. | **Component** · [MIT](https://github.com/rerun-io/rerun/blob/main/LICENSE-MIT) or [Apache-2.0](https://github.com/rerun-io/rerun/blob/main/LICENSE-APACHE); visualization/logging, with application-specific dataset conversion. |
+
+## Related resources with unverified licensing
+
+This public platform guide remains useful for discovery; confirm code reuse terms with the publisher before treating it as an open-source dependency.
+
+| Project | What it provides | Available artifacts and terms |
+|---|---|---|
+| [DROID robot platform](https://github.com/droid-dataset/droid) | Documented physical platform and software for teleoperated manipulation data collection. | **License unverified** · [platform setup](https://droid-dataset.github.io/droid/). No standalone repository license was located; confirm code reuse terms upstream. |
 
 ## What a useful collection run should preserve
 
@@ -87,9 +99,9 @@ A ROS bag or MCAP file is a container of messages. A training dataset additional
 
 ## Contributing and review
 
-Suggest an entry or correction through an issue or pull request. Include an official project or repository, a concrete description of the available artifacts, and the upstream license or access conditions. Keep entries in this root README and place them in the most specific section. Useful projects under any open-source license family are welcome; identify restrictions on separate weights, designs, data, assets or dependencies.
+Suggest additions or corrections through an issue or pull request. Include the official source, available artifacts, upstream license/access conditions and the most specific category. Keep entries in this root README; projects across open-source license families are welcome. Label restrictions on separate weights, designs, data, assets or dependencies.
 
-This is a curated discovery directory, not a ranking or a claim that every project has been installed or reproduced. Review dates describe source inspection, not runtime testing. Links and release conditions can change; use the upstream release and its notices for your actual setup.
+The review date records source inspection. Entries are discovery resources, not rankings or reproduced results. Check the selected upstream release and its notices before use.
 
 ## License
 

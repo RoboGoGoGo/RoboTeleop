@@ -1,5 +1,7 @@
 # Awesome Robot Teleoperation and Data Collection
 
+**Website directory:** [Browse on RoboGoGoGo](https://robogogogo.com/resource/roboteleop/).
+
 A curated guide to teleoperation systems, demonstration interfaces, operator-input components and robot data recording tools.
 
 **21 curated projects and resources.** Last source review: **2 December 2026**.

@@ -4,7 +4,7 @@
 
 A curated guide to teleoperation systems, demonstration interfaces, operator-input components and robot data recording tools.
 
-**21 curated projects and resources.** Last source review: **2 December 2026**.
+**22 curated projects and resources.** Baseline source review: **2 December 2026**; MABEL teleoperation and recording sources checked **7 December 2026**.
 
 Choose a collection mode, then a robot adapter and recording pipeline: leader/follower control, handheld demonstration, wearable/XR interaction or simulation. Hardware, tracking applications, camera/headset SDKs and datasets retain separate terms.
 
@@ -44,6 +44,7 @@ Choose a collection mode, then a robot adapter and recording pipeline: leader/fo
 
 | Project | What it provides | Available artifacts and terms |
 |---|---|---|
+| [MABEL teleoperation](https://github.com/robotmabel/open_mabel) | Vision Pro whole-body teleoperation for mobile bimanual control, with a gateway, episode recording and LeRobot curation workflow. | **Collection stack** · [teleoperation guide](https://robotmabel.github.io/website/teleop.html) · [Apache-2.0 software](https://github.com/robotmabel/open_mabel/blob/main/LICENSE). HDF5 recording is distinct from processed training exports; Apple headset/SDK requirements and robot hardware terms are separate. |
 | [Open-TeleVision](https://github.com/OpenTeleVision/TeleVision) | Immersive teleoperation with head/hand tracking and visual feedback. | **Collection stack** · [Apache-2.0 code](https://github.com/OpenTeleVision/TeleVision/blob/main/LICENSE); headset, camera SDK and robot dependencies are separate. |
 | [Unitree XR teleoperation](https://github.com/unitreerobotics/xr_teleoperate) | XR-driven teleoperation, visual feedback and recording for documented Unitree robot setups. | **Collection stack** · [Apache-2.0 code](https://github.com/unitreerobotics/xr_teleoperate/blob/main/LICENSE); use supported robot/SDK/input combinations; hardware remains separately licensed. |
 | [Vuer](https://github.com/vuer-ai/vuer) | Browser/XR interaction and visualization framework for spatial applications. | **Component** · [MIT code](https://github.com/vuer-ai/vuer/blob/main/LICENSE); add robot control, retargeting and recording. |
